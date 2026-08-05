@@ -1,0 +1,209 @@
+{
+  "meta": {
+    "title": "Jordan Nandjo — Fullstack Java Developer & DevOps Engineer",
+    "description": "Fullstack Java developer and DevOps engineer based in Yaoundé, Cameroon. I build production web platforms with Spring Boot, Angular and Next.js, and ship them with Docker, Terraform and CI/CD.",
+    "ogAlt": "Jordan Nandjo — Fullstack Java Developer and DevOps Engineer"
+  },
+  "nav": {
+    "about": "About",
+    "skills": "Skills",
+    "projects": "Projects",
+    "journey": "Journey",
+    "contact": "Contact",
+    "menu": "Open menu",
+    "close": "Close menu",
+    "skipToContent": "Skip to main content"
+  },
+  "theme": {
+    "toggle": "Switch to {mode} mode",
+    "light": "light",
+    "dark": "dark"
+  },
+  "localeSwitcher": {
+    "label": "Change language",
+    "en": "English",
+    "fr": "Français"
+  },
+  "hero": {
+    "eyebrow": "Yaoundé, Cameroon — available for remote work",
+    "role": "Fullstack Java Developer & DevOps Engineer",
+    "tagline": "I build production web platforms with Java and Spring Boot, put an Angular or Next.js front end on them, and take them all the way to a running deployment.",
+    "ctaProjects": "View projects",
+    "ctaContact": "Get in touch",
+    "scrollHint": "Scroll to explore"
+  },
+  "about": {
+    "title": "About",
+    "kicker": "Who I am",
+    "p1": "I am a fullstack developer working mainly with Java and Spring Boot on the backend, and Angular or Next.js on the frontend. At the PKFokam Research Center I build and run KANU, a pan-African research platform whose architecture I proposed: microservices communicating through Kafka events rather than direct calls.",
+    "p2": "I care about the part that usually gets skipped: what happens once the code works. Containerising the application, wiring the pipeline, making the deployment repeatable. That is the DevOps half of my work, and it is the role I hold on SARA, the mobile banking platform of Afriland First Bank.",
+    "p3": "I write layered applications — controller, service, repository — with DTO mapping and documented APIs, because that is what makes a codebase survive its second year. I am based in Yaoundé, Cameroon, and I work remotely.",
+    "portraitAlt": "Jordan Nandjo, fullstack Java developer and DevOps engineer"
+  },
+  "skills": {
+    "title": "Skills",
+    "kicker": "What I work with",
+    "subtitle": "The stack I use day to day, grouped by where it sits in a system.",
+    "groups": {
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "devops": "DevOps & Cloud",
+      "data": "Databases"
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "kicker": "Selected work",
+    "subtitle": "Work shipped to production alongside public repositories. Filter by the part of the stack they exercise.",
+    "filterLabel": "Filter projects by category",
+    "all": "All",
+    "categories": {
+      "fullstack": "Fullstack",
+      "backend": "Backend",
+      "frontend": "Frontend",
+      "devops": "DevOps"
+    },
+    "viewCode": "View code",
+    "viewCodeFor": "View the source code of {project} on GitHub",
+    "empty": "No project in this category yet.",
+    "more": "See all repositories on GitHub",
+    "items": {
+      "kanu": {
+        "title": "KANU — Pan-African Think Tank",
+        "description": "Platform connecting African researchers and institutions around discovery, debate, collaboration and open knowledge. I proposed the architecture — microservices communicating through Kafka events — and handle both the Java development and the DevOps."
+      },
+      "sara": {
+        "title": "SARA by Afriland First Bank",
+        "description": "Mobile banking platform of Afriland First Bank Cameroon, published on the App Store and Play Store. I work on it as DevOps engineer: GitLab CI pipelines, Docker, RocketMQ messaging, Nexus artifact repository and SonarQube quality gates."
+      },
+      "portail-stages": {
+        "title": "Internship Portal",
+        "description": "Full-stack platform for managing university internships: offers, student applications and follow-up. Spring Boot REST backend with a Next.js 14 front end."
+      },
+      "mediclinic": {
+        "title": "MediClinic",
+        "description": "Clinic management platform. Spring Boot REST backend paired with an Angular 17 single-page application."
+      },
+      "gestion-notes-etudiants": {
+        "title": "Student Grade Management",
+        "description": "Platform for recording and publishing student results, built on Spring Boot with an Angular 17 interface."
+      },
+      "portail-inscription": {
+        "title": "Admissions Portal",
+        "description": "Student admissions and enrolment portal. Spring Boot backend, Angular 17 front end, PostgreSQL storage."
+      },
+      "forum-de-discussion": {
+        "title": "Discussion Forum",
+        "description": "Forum backend built around Spring Security: JWT authentication, refresh handling and account validation by email."
+      },
+      "kfokam48-users": {
+        "title": "User Management API",
+        "description": "REST API for user management with JWT authentication. Spring Boot 3.3, Spring Security, PostgreSQL, Docker."
+      },
+      "kfokam48-inventaire": {
+        "title": "Inventory API",
+        "description": "REST API for product inventory with low-stock alerting. Spring Boot 3.3, Java 21, PostgreSQL."
+      },
+      "kfokam48-blog": {
+        "title": "Blog API",
+        "description": "REST API handling blog posts and their comments. Spring Boot 3.3, Java 21, PostgreSQL, Docker."
+      },
+      "kfokam48-conversion": {
+        "title": "Currency Conversion API",
+        "description": "Stateless REST API converting between currencies through an external exchange-rate service. No database."
+      },
+      "azure-devops-bootcamp": {
+        "title": "Azure DevOps & Terraform",
+        "description": "Fork of an Azure DevOps bootcamp. Infrastructure as code with Terraform and pipeline exercises."
+      }
+    },
+    "productionBadge": "In production",
+    "viewSite": "Visit site",
+    "viewSiteFor": "Open {project} in a new tab"
+  },
+  "journey": {
+    "title": "Journey",
+    "kicker": "Background",
+    "subtitle": "Roles and education, most recent first.",
+    "groups": {
+      "work": "Experience",
+      "education": "Education"
+    },
+    "items": {
+      "pkfokam-research": {
+        "title": "Java Developer & DevOps Engineer",
+        "org": "PKFokam Research Center · Full-time",
+        "period": "Aug 2025 — Present · Yaoundé",
+        "description": "Java development and DevOps on KANU, a pan-African research platform. I proposed its architecture — microservices communicating through Kafka events rather than direct calls — and I build and operate the services. I also work as DevOps engineer on SARA, the mobile banking platform of Afriland First Bank, where I handle GitLab CI pipelines, Docker, RocketMQ, Nexus and SonarQube, alongside other research-centre projects."
+      },
+      "chillo-tech": {
+        "title": "Fullstack & DevOps Developer",
+        "org": "Chillo Tech · Internship",
+        "period": "Apr 2025 — Oct 2025 · Yaoundé, remote",
+        "description": "I worked across the whole application lifecycle, from design through to production: front-end and back-end development, setting up CI/CD pipelines, and tuning and monitoring the deployment environments. I also acted as technical mentor for another intern — code review, progress follow-up, and passing on development and agile practices."
+      },
+      "crm-ltn": {
+        "title": "IT Specialist",
+        "org": "CRM LTN · Full-time",
+        "period": "Oct 2023 — Jul 2024 · Nkongsamba, on site",
+        "description": "Network administration and network security."
+      },
+      "pkfokam": {
+        "title": "Computer Coding Engineering",
+        "org": "PKFokam Institute of Excellence",
+        "period": "Aug 2024 — Aug 2026",
+        "description": "Software engineering programme covering JavaScript, React and modern web development."
+      },
+      "iut-fv": {
+        "title": "Bachelor of Technology — Computer Engineering",
+        "org": "IUT-FV Bandjoun",
+        "period": "Sep 2022 — Jul 2023",
+        "description": "Java, web fundamentals and software engineering."
+      },
+      "esset": {
+        "title": "BTS — Information Systems Management",
+        "org": "ESSET Nkongsamba",
+        "period": "Oct 2020 — Jul 2022",
+        "description": "Databases and database administration."
+      }
+    }
+  },
+  "contact": {
+    "title": "Contact",
+    "kicker": "Get in touch",
+    "subtitle": "Open to backend, fullstack and DevOps roles, remote or on site.",
+    "directTitle": "Direct",
+    "emailLabel": "Email",
+    "githubLabel": "GitHub",
+    "linkedinLabel": "LinkedIn",
+    "locationLabel": "Location",
+    "locationValue": "Yaoundé, Cameroon",
+    "form": {
+      "title": "Send a message",
+      "note": "This form opens your own mail client with the message pre-filled. Nothing is sent to a third-party server.",
+      "name": "Your name",
+      "namePlaceholder": "Ada Lovelace",
+      "email": "Your email",
+      "emailPlaceholder": "you@example.com",
+      "message": "Message",
+      "messagePlaceholder": "What are you building?",
+      "required": "Required",
+      "submit": "Open in mail client",
+      "errorName": "Please enter your name.",
+      "errorEmail": "Please enter a valid email address.",
+      "errorMessage": "Please write a message.",
+      "opened": "Your mail client should now be open. If nothing happened, write directly to {email}."
+    }
+  },
+  "footer": {
+    "tagline": "Fullstack Java Developer & DevOps Engineer",
+    "rights": "© {year} Jordan Nandjo. All rights reserved.",
+    "builtWith": "Built with Next.js and Tailwind CSS.",
+    "backToTop": "Back to top"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This route drifted out of orbit. Nothing here.",
+    "cta": "Back home"
+  }
+}
