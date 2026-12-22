@@ -25,11 +25,15 @@ if (!file || !sha) {
   process.exit(2);
 }
 
+// A row can cover several workflow steps: "image · ghcr (build)",
+// "image · ghcr (scan)" and "image · ghcr (push)" all count as "image · ghcr".
+const label = (name) => STEPS.find((s) => name === s || name.startsWith(`${s} (`));
+
 const { jobs } = JSON.parse(readFileSync(file, "utf8"));
 const steps = jobs
   .filter((job) => job.name !== "trace")
   .flatMap((job) => job.steps ?? [])
-  .filter((step) => STEPS.includes(step.name) && step.started_at);
+  .filter((step) => label(step.name) && step.started_at);
 
 const t = (iso) => new Date(iso).getTime() / 1000;
 const start = Math.min(...steps.map((s) => t(s.started_at)));
@@ -40,16 +44,20 @@ const status = (step) =>
       ? "skipped"
       : "success";
 
-const spans = STEPS.map((name) => steps.find((s) => s.name === name))
-  .filter(Boolean)
-  .map((step) => ({
-    name: step.name,
+const rank = { success: 0, skipped: 1, failure: 2 };
+const spans = STEPS.map((name) => {
+  const group = steps.filter((s) => label(s.name) === name);
+  if (group.length === 0) return null;
+  const worst = group.map(status).reduce((a, b) => (rank[b] > rank[a] ? b : a));
+  return {
+    name,
     depth: 1,
-    start: Math.round(t(step.started_at) - start),
-    end: Math.round(t(step.completed_at ?? step.started_at) - start),
-    status: status(step),
-    ...(step.name === "healthcheck" ? { check: true } : {}),
-  }));
+    start: Math.round(Math.min(...group.map((s) => t(s.started_at))) - start),
+    end: Math.round(Math.max(...group.map((s) => t(s.completed_at ?? s.started_at))) - start),
+    status: worst,
+    ...(name === "healthcheck" ? { check: true } : {}),
+  };
+}).filter(Boolean);
 
 const end = Math.max(...spans.map((s) => s.end), 0);
 const failed = spans.some((s) => s.status === "failure");
