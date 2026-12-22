@@ -17,8 +17,9 @@ set_tag() {
   if grep -q '^WEB_TAG=' .env; then sed -i "s/^WEB_TAG=.*/WEB_TAG=$1/" .env; else echo "WEB_TAG=$1" >> .env; fi
 }
 
+# Pull before touching .env: if the registry refuses, nothing has changed.
+WEB_TAG="$TAG" docker compose pull --quiet web
 set_tag "$TAG"
-docker compose pull --quiet web
 docker compose up -d --no-deps web
 
 i=0
