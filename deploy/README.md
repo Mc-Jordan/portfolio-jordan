@@ -34,7 +34,7 @@ Les noms d'étapes du workflow sont ceux que la trace affiche. Si on en renomme 
    cd ~/mcjordan-cloud
    cp .env.example .env && chmod 600 .env        # mot de passe Grafana
    cp alertmanager/alertmanager.yml.example alertmanager/alertmanager.yml
-   chmod 600 alertmanager/alertmanager.yml        # compte SMTP
+   # remplacer ADRESSE (compte d'envoi) et DESTINATAIRE dans alertmanager.yml
    mkdir -p live
    ```
 3. Certificat (sudo) :
@@ -53,7 +53,14 @@ Les noms d'étapes du workflow sont ceux que la trace affiche. Si on en renomme 
    Cette clé ne peut que lancer `deploy sha-<commit>` ou remplacer `live/trace.json`.
 6. Secrets GitHub du dépôt : `VPS_HOST`, `VPS_USER`, `VPS_SSH_KEY` (clé privée), `VPS_KNOWN_HOSTS` (`ssh-keyscan 72.62.178.129`).
 7. Image : rendre le paquet GHCR public après le premier push, ou faire un `docker login ghcr.io` sur le VPS avec un jeton en lecture seule.
-8. Démarrer la supervision : `docker compose up -d prometheus blackbox alertmanager grafana status`.
+8. Mot de passe SMTP, saisi sans écho et hors de l'historique (pour Gmail, un mot de passe d'application) :
+   ```sh
+   cd alertmanager
+   ( umask 077; read -rsp 'Mot de passe SMTP : ' P; printf '%s' "$P" > smtp_password; unset P; echo )
+   ```
+   Alertmanager tourne avec l'uid du propriétaire du dossier (`LIVE_UID`) pour lire ce fichier.
+9. Démarrer la supervision : `docker compose up -d prometheus blackbox alertmanager grafana status`.
+10. Tester l'envoi : `docker compose exec alertmanager amtool --alertmanager.url=http://localhost:9093 alert add TestAlerte severity=info`.
 
 ## Exploitation
 

@@ -1,9 +1,11 @@
-# Copy to alertmanager.yml on the server, fill in the SMTP account, chmod 600.
+# Copied to alertmanager.yml on the server with the SMTP host, login and
+# recipient filled in. The password is not here: it lives in smtp_password
+# next to this file (chmod 600, never committed).
 global:
-  smtp_smarthost: "smtp.example.com:587"
-  smtp_from: "alertes@example.com"
-  smtp_auth_username: "alertes@example.com"
-  smtp_auth_password: "CHANGE_ME"
+  smtp_smarthost: "smtp.gmail.com:587"
+  smtp_from: "Alertes mcjordan.cloud <ADRESSE>"
+  smtp_auth_username: "ADRESSE"
+  smtp_auth_password_file: /etc/alertmanager/smtp_password
   smtp_require_tls: true
 
 route:
@@ -16,5 +18,5 @@ route:
 receivers:
   - name: email
     email_configs:
-      - to: "jordannandjo11@gmail.com"
+      - to: "DESTINATAIRE"
         send_resolved: true

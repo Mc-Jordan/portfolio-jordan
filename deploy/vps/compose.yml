@@ -46,8 +46,9 @@ services:
     command:
       - --config.file=/etc/alertmanager/alertmanager.yml
       - --storage.path=/alertmanager
-    # alertmanager.yml holds the SMTP password: created on the server from the
-    # .example file, never committed.
+    # Same uid as the owner of ./alertmanager, so it can read smtp_password
+    # (chmod 600). alertmanager.yml and smtp_password exist only on the server.
+    user: "${LIVE_UID:-1001}:${LIVE_UID:-1001}"
     volumes:
       - ./alertmanager:/etc/alertmanager:ro
       - alertmanager-data:/alertmanager
