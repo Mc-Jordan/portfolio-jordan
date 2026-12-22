@@ -1,6 +1,6 @@
-# Copied to alertmanager.yml on the server with the SMTP host and login filled
-# in. The password is not here: it lives in smtp_password next to this file
-# (chmod 600, never committed).
+# Copied to alertmanager.yml on the server with the SMTP host, login and
+# recipient filled in. The password is not here: it lives in smtp_password
+# next to this file (chmod 600, never committed).
 global:
   smtp_smarthost: "smtp.gmail.com:587"
   smtp_from: "Alertes mcjordan.cloud <ADRESSE>"
@@ -18,5 +18,5 @@ route:
 receivers:
   - name: email
     email_configs:
-      - to: "jordannandjo11@gmail.com"
+      - to: "DESTINATAIRE"
         send_resolved: true
