@@ -13,6 +13,9 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   poweredByHeader: false,
   images: { unoptimized: true },
+  // The whole stylesheet is about 7 kB gzipped: shipping it inside the HTML
+  // saves a round trip before first paint, which matters on mobile networks.
+  experimental: { inlineCss: true },
 };
 
 export default withNextIntl(nextConfig);
