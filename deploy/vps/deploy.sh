@@ -18,7 +18,11 @@ set_tag() {
 }
 
 # Pull before touching .env: if the registry refuses, nothing has changed.
-WEB_TAG="$TAG" docker compose pull --quiet web
+# The image is public. Pull it with an empty Docker config: the server's own
+# ~/.docker/config.json holds ghcr.io credentials for other projects, and
+# GHCR denies this package to them instead of falling back to anonymous.
+mkdir -p .docker-anon
+DOCKER_CONFIG="$PWD/.docker-anon" WEB_TAG="$TAG" docker compose pull --quiet web
 set_tag "$TAG"
 docker compose up -d --no-deps web
 
