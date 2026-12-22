@@ -1,0 +1,33 @@
+groups:
+  - name: site
+    rules:
+      - alert: SiteDown
+        expr: probe_success{job="site"} == 0
+        for: 2m
+        labels: { severity: critical }
+        annotations:
+          summary: "{{ $labels.instance }} ne répond plus"
+          description: "La sonde HTTPS échoue depuis 2 minutes."
+
+      - alert: SiteSlow
+        expr: quantile_over_time(0.95, probe_duration_seconds{job="site"}[15m]) > 1.5
+        for: 10m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.instance }} est lent"
+          description: "p95 au-dessus de 1,5 s sur 15 minutes."
+
+      - alert: TlsCertificateExpiring
+        expr: (probe_ssl_earliest_cert_expiry{job="site"} - time()) / 86400 < 14
+        for: 1h
+        labels: { severity: warning }
+        annotations:
+          summary: "Certificat de {{ $labels.instance }} bientôt expiré"
+          description: "Moins de 14 jours avant expiration : vérifier le renouvellement certbot."
+
+      - alert: MonitoringTargetDown
+        expr: up{job=~"prometheus|blackbox"} == 0
+        for: 5m
+        labels: { severity: warning }
+        annotations:
+          summary: "{{ $labels.job }} ne répond plus"

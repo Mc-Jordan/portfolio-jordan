@@ -2,15 +2,9 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 64, height: 64 };
 export const contentType = "image/png";
+export const dynamic = "force-static";
 
-/**
- * "JN" monogram, generated at build time.
- *
- * Rendered through ImageResponse rather than shipped as an `icon.svg` with a
- * <text> node: SVG favicons are rasterised by the browser with whatever font it
- * happens to resolve, which makes the mark inconsistent across platforms.
- * Baking it to PNG here keeps the letterforms identical everywhere.
- */
+/** Black square, paper letters, orange tick: the site's palette at 64 px. */
 export default function Icon() {
   return new ImageResponse(
     (
@@ -21,16 +15,17 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#6D3FEF",
-          borderRadius: 14,
-          color: "#FFFFFF",
+          position: "relative",
+          background: "#111213",
+          color: "#EDEDE9",
           fontSize: 30,
           fontWeight: 700,
-          letterSpacing: -1.5,
+          letterSpacing: -1,
           fontFamily: "sans-serif",
         }}
       >
         JN
+        <div style={{ position: "absolute", left: 10, right: 10, bottom: 9, height: 4, background: "#F04E12" }} />
       </div>
     ),
     size,

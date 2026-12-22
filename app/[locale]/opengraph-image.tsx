@@ -3,26 +3,32 @@ import { routing } from "@/i18n/routing";
 import en from "@/messages/en.json";
 import fr from "@/messages/fr.json";
 
-// This is compiled as a route handler, outside the next-intl request scope, so
-// `getTranslations` has no config to resolve. The message files are plain JSON
-// and statically importable — read them directly instead.
+// Built outside the next-intl request scope: read the message files directly.
 const messages = { en, fr } as const;
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Jordan Nandjo — Fullstack Java Developer & DevOps Engineer";
+export const alt = "Jordan Nandjo, DevOps & Platform Engineer";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
-export default async function OpengraphImage({
-  params,
-}: {
-  params: Promise<{ locale: string }>;
-}) {
+const bars = [
+  [0, 100, "#F04E12"],
+  [0, 5, "#2E3135"],
+  [5, 22, "#2E3135"],
+  [22, 34, "#2E3135"],
+  [34, 58, "#2E3135"],
+  [58, 70, "#2E3135"],
+  [70, 82, "#2E3135"],
+  [82, 94, "#2E3135"],
+  [94, 100, "#1F8A4C"],
+] as const;
+
+export default async function OpengraphImage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const hero = (messages[locale as keyof typeof messages] ?? en).hero;
+  const m = messages[locale as keyof typeof messages] ?? en;
 
   return new ImageResponse(
     (
@@ -32,66 +38,31 @@ export default async function OpengraphImage({
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          padding: "80px",
-          background: "#09090B",
-          backgroundImage:
-            "radial-gradient(900px 500px at 10% -10%, rgba(124,92,255,0.35), transparent 60%), radial-gradient(700px 420px at 95% 15%, rgba(56,189,248,0.20), transparent 60%)",
-          color: "#FAFAFA",
+          justifyContent: "space-between",
+          padding: "64px 72px",
+          background: "#EDEDE9",
+          color: "#111213",
           fontFamily: "sans-serif",
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            fontSize: 26,
-            color: "#A594FF",
-            letterSpacing: 4,
-            textTransform: "uppercase",
-          }}
-        >
-          {locale === "fr" ? "Portfolio" : "Portfolio"}
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 24, borderBottom: "2px solid #111213", paddingBottom: 18 }}>
+          <span style={{ fontWeight: 700, letterSpacing: 2 }}>JORDAN NANDJO</span>
+          <span style={{ color: "#4F535A" }}>DevOps & Platform Engineer</span>
         </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 104,
-            fontWeight: 700,
-            marginTop: 20,
-            letterSpacing: -3,
-          }}
-        >
-          Jordan Nandjo
+        <div style={{ display: "flex", fontSize: 72, fontWeight: 700, lineHeight: 1.02, letterSpacing: -2, maxWidth: 1000 }}>
+          {m.hero.title}
         </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 40,
-            marginTop: 12,
-            color: "#A594FF",
-          }}
-        >
-          {hero.role}
+        <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          {bars.map(([from, to, color], i) => (
+            <div key={i} style={{ display: "flex", height: 10, position: "relative" }}>
+              <div style={{ position: "absolute", left: `${from}%`, width: `${to - from}%`, height: 10, background: color }} />
+            </div>
+          ))}
         </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 26,
-            marginTop: 40,
-            color: "#A1A1AA",
-          }}
-        >
-          {hero.eyebrow}
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#4F535A" }}>
+          <span>mcjordan.cloud</span>
+          <span>KCNA · CI/CD · Kubernetes · Observability</span>
         </div>
-        <div
-          style={{
-            display: "flex",
-            marginTop: 48,
-            height: 4,
-            width: 180,
-            background: "#6D3FEF",
-          }}
-        />
       </div>
     ),
     size,

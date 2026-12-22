@@ -1,0 +1,140 @@
+name: ci-deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-deploy-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGE: ghcr.io/mc-jordan/portfolio-jordan
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      # Step names below are read by scripts/trace.mjs: keep them in sync.
+      - name: checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: install
+        run: npm ci --no-audit --no-fund
+
+      - name: lint · types
+        run: npx eslint . && npx tsc --noEmit
+
+      - name: build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_COMMIT_SHA: ${{ github.sha }}
+
+      - name: lighthouse
+        run: npx --yes @lhci/cli@0.14.0 autorun
+
+      - name: trivy · gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.21.2 \
+            detect --source /repo --no-banner --redact
+          docker run --rm -v "$PWD:/src" aquasec/trivy:0.58.1 \
+            fs --exit-code 1 --severity CRITICAL,HIGH --ignore-unfixed --scanners vuln,secret \
+            --skip-dirs /src/node_modules,/src/.next,/src/out,/src/.lighthouseci /src
+
+  image:
+    if: github.event_name == 'push'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    steps:
+      - name: sources
+        uses: actions/checkout@v4
+
+      - name: image · ghcr
+        id: push
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker build --build-arg COMMIT_SHA=${{ github.sha }} -t "$IMAGE:sha-${{ github.sha }}" -t "$IMAGE:latest" .
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.1 \
+            image --exit-code 1 --severity CRITICAL --ignore-unfixed "$IMAGE:sha-${{ github.sha }}"
+          docker push --all-tags "$IMAGE"
+          digest=$(docker inspect --format '{{index .RepoDigests 0}}' "$IMAGE:sha-${{ github.sha }}" | cut -d@ -f2)
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+
+      - uses: sigstore/cosign-installer@v3
+
+      - name: cosign sign
+        run: cosign sign --yes "$IMAGE@${{ steps.push.outputs.digest }}"
+
+  deploy:
+    needs: image
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: sigstore/cosign-installer@v3
+
+      - name: rollout vps
+        env:
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          TARGET: ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}
+        run: |
+          cosign verify "$IMAGE@${{ needs.image.outputs.digest }}" \
+            --certificate-identity-regexp '^https://github.com/Mc-Jordan/portfolio-jordan/' \
+            --certificate-oidc-issuer https://token.actions.githubusercontent.com > /dev/null
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh "$TARGET" "deploy sha-${{ github.sha }}"
+
+      - name: healthcheck
+        run: |
+          short=$(printf %s "${{ github.sha }}" | cut -c1-7)
+          for i in $(seq 1 10); do
+            if curl -fsS https://mcjordan.cloud/fr/ | grep -q "build $short"; then exit 0; fi
+            sleep 3
+          done
+          echo "mcjordan.cloud does not serve build $short" >&2
+          exit 1
+
+  # Publishes this run's timings, failures included, for the site's trace.
+  trace:
+    if: always() && github.event_name == 'push'
+    needs: [verify, image, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: publish trace
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          TARGET: ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}
+        run: |
+          gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs" > jobs.json
+          node scripts/trace.mjs jobs.json "${{ github.sha }}" \
+            "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" > trace.json
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          ssh "$TARGET" trace < trace.json
