@@ -1,209 +1,190 @@
 {
   "meta": {
-    "title": "Jordan Nandjo — Fullstack Java Developer & DevOps Engineer",
-    "description": "Fullstack Java developer and DevOps engineer based in Yaoundé, Cameroon. I build production web platforms with Spring Boot, Angular and Next.js, and ship them with Docker, Terraform and CI/CD.",
-    "ogAlt": "Jordan Nandjo — Fullstack Java Developer and DevOps Engineer"
+    "title": "Jordan Nandjo, DevOps & Platform Engineer",
+    "description": "CI/CD pipelines, containers, Kubernetes and observability. Case studies with numbers from SARA (Afriland First Bank) and KANU, from Yaoundé.",
+    "statusTitle": "mcjordan.cloud status",
+    "statusDescription": "Uptime, latency and last deploy of this site, measured by Prometheus."
   },
   "nav": {
-    "about": "About",
-    "skills": "Skills",
-    "projects": "Projects",
-    "journey": "Journey",
+    "skip": "Skip to content",
+    "sections": "Sections",
+    "cases": "Case studies",
+    "site": "This site",
+    "journey": "Background",
     "contact": "Contact",
-    "menu": "Open menu",
-    "close": "Close menu",
-    "skipToContent": "Skip to main content"
+    "home": "Back to home"
+  },
+  "header": {
+    "role": "DevOps & Platform Engineer",
+    "where": "Yaoundé · UTC+1",
+    "statusUp": "site operational",
+    "statusDown": "incident in progress",
+    "statusUnknown": "status unavailable"
   },
   "theme": {
-    "toggle": "Switch to {mode} mode",
-    "light": "light",
-    "dark": "dark"
+    "toDark": "Switch to dark mode",
+    "toLight": "Switch to light mode"
   },
-  "localeSwitcher": {
-    "label": "Change language",
-    "en": "English",
-    "fr": "Français"
+  "locale": {
+    "label": "Language",
+    "other": "FR",
+    "otherName": "Lire en français"
   },
   "hero": {
-    "eyebrow": "Yaoundé, Cameroon — available for remote work",
-    "role": "Fullstack Java Developer & DevOps Engineer",
-    "tagline": "I build production web platforms with Java and Spring Boot, put an Angular or Next.js front end on them, and take them all the way to a running deployment.",
-    "ctaProjects": "View projects",
-    "ctaContact": "Get in touch",
-    "scrollHint": "Scroll to explore"
+    "title": "What happens after the commit is my job.",
+    "lede": "The build, the scans, the deploy, then the monitoring once it runs in production.",
+    "now": "Now",
+    "nowValue": "Linux infrastructure engineer at KATALYS S.A.",
+    "before": "Before",
+    "beforeValue": "DevOps on SARA (Afriland First Bank), tech lead on KANU",
+    "cert": "Certification",
+    "certValue": "KCNA, CNCF · August 2026",
+    "based": "Based in",
+    "basedValue": "Yaoundé, Cameroon · remote",
+    "ctaCases": "Read the case studies"
   },
-  "about": {
-    "title": "About",
-    "kicker": "Who I am",
-    "p1": "I am a fullstack developer working mainly with Java and Spring Boot on the backend, and Angular or Next.js on the frontend. At the PKFokam Research Center I build and run KANU, a pan-African research platform whose architecture I proposed: microservices communicating through Kafka events rather than direct calls.",
-    "p2": "I care about the part that usually gets skipped: what happens once the code works. Containerising the application, wiring the pipeline, making the deployment repeatable. That is the DevOps half of my work, and it is the role I hold on SARA, the mobile banking platform of Afriland First Bank.",
-    "p3": "I write layered applications — controller, service, repository — with DTO mapping and documented APIs, because that is what makes a codebase survive its second year. I am based in Yaoundé, Cameroon, and I work remotely.",
-    "portraitAlt": "Jordan Nandjo, fullstack Java developer and DevOps engineer"
+  "trace": {
+    "label": "Trace of this site's last deploy",
+    "title": "TRACE",
+    "subtitle": "last deploy of this site",
+    "commit": "commit {sha}",
+    "total": "{duration} total",
+    "loading": "reading the trace…",
+    "missing": "trace unavailable",
+    "failed": "failed",
+    "note": "Every push to this site produces this trace. CI records it and the site shows it as is, failures included.",
+    "missingNote": "CI publishes the trace after each deploy. It is not available right now.",
+    "run": "See the run on GitHub"
   },
-  "skills": {
-    "title": "Skills",
-    "kicker": "What I work with",
-    "subtitle": "The stack I use day to day, grouped by where it sits in a system.",
-    "groups": {
-      "backend": "Backend",
-      "frontend": "Frontend",
-      "devops": "DevOps & Cloud",
-      "data": "Databases"
-    }
+  "cases": {
+    "title": "Case studies",
+    "aside": "problem, decision, result",
+    "problem": "Problem",
+    "decision": "Decision",
+    "dropped": "Ruled out",
+    "chartTitle": "security job duration",
+    "chartLegend": "18 Java services · line: shortest to longest, tick: median",
+    "seconds": "seconds",
+    "before": "before",
+    "after": "after",
+    "metricSecurity": "median time, security",
+    "metricDep": "median time, dependency-scan",
+    "metricFail": "failed security jobs",
+    "readSara": "Read the SARA case",
+    "read": "Read the {name} case"
   },
-  "projects": {
-    "title": "Projects",
-    "kicker": "Selected work",
-    "subtitle": "Work shipped to production alongside public repositories. Filter by the part of the stack they exercise.",
-    "filterLabel": "Filter projects by category",
-    "all": "All",
-    "categories": {
-      "fullstack": "Fullstack",
-      "backend": "Backend",
-      "frontend": "Frontend",
-      "devops": "DevOps"
-    },
-    "viewCode": "View code",
-    "viewCodeFor": "View the source code of {project} on GitHub",
-    "empty": "No project in this category yet.",
-    "more": "See all repositories on GitHub",
-    "items": {
-      "kanu": {
-        "title": "KANU — Pan-African Think Tank",
-        "description": "Platform connecting African researchers and institutions around discovery, debate, collaboration and open knowledge. I proposed the architecture — microservices communicating through Kafka events — and handle both the Java development and the DevOps."
-      },
-      "sara": {
-        "title": "SARA by Afriland First Bank",
-        "description": "Mobile banking platform of Afriland First Bank Cameroon, published on the App Store and Play Store. I work on it as DevOps engineer: GitLab CI pipelines, Docker, RocketMQ messaging, Nexus artifact repository and SonarQube quality gates."
-      },
-      "portail-stages": {
-        "title": "Internship Portal",
-        "description": "Full-stack platform for managing university internships: offers, student applications and follow-up. Spring Boot REST backend with a Next.js 14 front end."
-      },
-      "mediclinic": {
-        "title": "MediClinic",
-        "description": "Clinic management platform. Spring Boot REST backend paired with an Angular 17 single-page application."
-      },
-      "gestion-notes-etudiants": {
-        "title": "Student Grade Management",
-        "description": "Platform for recording and publishing student results, built on Spring Boot with an Angular 17 interface."
-      },
-      "portail-inscription": {
-        "title": "Admissions Portal",
-        "description": "Student admissions and enrolment portal. Spring Boot backend, Angular 17 front end, PostgreSQL storage."
-      },
-      "forum-de-discussion": {
-        "title": "Discussion Forum",
-        "description": "Forum backend built around Spring Security: JWT authentication, refresh handling and account validation by email."
-      },
-      "kfokam48-users": {
-        "title": "User Management API",
-        "description": "REST API for user management with JWT authentication. Spring Boot 3.3, Spring Security, PostgreSQL, Docker."
-      },
-      "kfokam48-inventaire": {
-        "title": "Inventory API",
-        "description": "REST API for product inventory with low-stock alerting. Spring Boot 3.3, Java 21, PostgreSQL."
-      },
-      "kfokam48-blog": {
-        "title": "Blog API",
-        "description": "REST API handling blog posts and their comments. Spring Boot 3.3, Java 21, PostgreSQL, Docker."
-      },
-      "kfokam48-conversion": {
-        "title": "Currency Conversion API",
-        "description": "Stateless REST API converting between currencies through an external exchange-rate service. No database."
-      },
-      "azure-devops-bootcamp": {
-        "title": "Azure DevOps & Terraform",
-        "description": "Fork of an Azure DevOps bootcamp. Infrastructure as code with Terraform and pipeline exercises."
-      }
-    },
-    "productionBadge": "In production",
-    "viewSite": "Visit site",
-    "viewSiteFor": "Open {project} in a new tab"
+  "site": {
+    "title": "This site runs in production",
+    "aside": "spec sheet",
+    "source": "Source",
+    "sourceValue": "GitHub, public repository, deployed on every push to main",
+    "ci": "CI",
+    "ciValue": "GitHub Actions: lint, types, build, Lighthouse, Trivy, gitleaks",
+    "registry": "Registry",
+    "registryValue": "GHCR, image signed with cosign",
+    "host": "Host",
+    "hostValue": "Ubuntu 24.04 VPS, Docker Compose, rollback if the probe fails",
+    "edge": "Edge",
+    "edgeValue": "nginx, Let's Encrypt TLS, HSTS",
+    "observability": "Observability",
+    "observabilityValue": "Prometheus, Grafana, blackbox probes, email alerts",
+    "trackers": "Trackers",
+    "trackersValue": "None. No cookies, no third-party scripts.",
+    "code": "Code",
+    "codeValue": "Public on GitHub"
+  },
+  "live": {
+    "title": "live readings",
+    "uptime": "Uptime, 30 days",
+    "p95": "p95 latency",
+    "lastDeploy": "Last deploy",
+    "pending": "…",
+    "na": "n/a",
+    "full": "See full status",
+    "updated": "updated {ago}"
   },
   "journey": {
-    "title": "Journey",
-    "kicker": "Background",
-    "subtitle": "Roles and education, most recent first.",
-    "groups": {
-      "work": "Experience",
-      "education": "Education"
-    },
-    "items": {
-      "pkfokam-research": {
-        "title": "Java Developer & DevOps Engineer",
-        "org": "PKFokam Research Center · Full-time",
-        "period": "Aug 2025 — Present · Yaoundé",
-        "description": "Java development and DevOps on KANU, a pan-African research platform. I proposed its architecture — microservices communicating through Kafka events rather than direct calls — and I build and operate the services. I also work as DevOps engineer on SARA, the mobile banking platform of Afriland First Bank, where I handle GitLab CI pipelines, Docker, RocketMQ, Nexus and SonarQube, alongside other research-centre projects."
+    "title": "Background",
+    "aside": "2020 → today",
+    "timeline": "Timeline",
+    "work": "Work",
+    "school": "Education",
+    "since": "since {date}",
+    "certs": "Certifications",
+    "next": "next: CKA",
+    "entries": {
+      "katalys": {
+        "org": "KATALYS S.A.",
+        "role": "Linux infrastructure engineer"
       },
-      "chillo-tech": {
-        "title": "Fullstack & DevOps Developer",
-        "org": "Chillo Tech · Internship",
-        "period": "Apr 2025 — Oct 2025 · Yaoundé, remote",
-        "description": "I worked across the whole application lifecycle, from design through to production: front-end and back-end development, setting up CI/CD pipelines, and tuning and monitoring the deployment environments. I also acted as technical mentor for another intern — code review, progress follow-up, and passing on development and agile practices."
+      "pkfokamRc": {
+        "org": "PKFokam Research Center",
+        "role": "Java developer and DevOps engineer"
       },
-      "crm-ltn": {
-        "title": "IT Specialist",
-        "org": "CRM LTN · Full-time",
-        "period": "Oct 2023 — Jul 2024 · Nkongsamba, on site",
-        "description": "Network administration and network security."
+      "chillo": {
+        "org": "Chillo Tech",
+        "role": "full-stack and DevOps intern"
       },
-      "pkfokam": {
-        "title": "Computer Coding Engineering",
-        "org": "PKFokam Institute of Excellence",
-        "period": "Aug 2024 — Aug 2026",
-        "description": "Software engineering programme covering JavaScript, React and modern web development."
+      "crmLtn": {
+        "org": "CRM LTN",
+        "role": "IT specialist"
       },
-      "iut-fv": {
-        "title": "Bachelor of Technology — Computer Engineering",
+      "pkfokamInstitute": {
+        "org": "PKFokam Institute",
+        "role": "software engineering"
+      },
+      "iut": {
         "org": "IUT-FV Bandjoun",
-        "period": "Sep 2022 — Jul 2023",
-        "description": "Java, web fundamentals and software engineering."
+        "role": "BTech in computer engineering"
       },
       "esset": {
-        "title": "BTS — Information Systems Management",
         "org": "ESSET Nkongsamba",
-        "period": "Oct 2020 — Jul 2022",
-        "description": "Databases and database administration."
+        "role": "BTS in information systems"
       }
+    },
+    "certNames": {
+      "kcna": "Kubernetes and Cloud Native Associate",
+      "lfs250": "Kubernetes and Cloud Native Essentials"
     }
   },
   "contact": {
-    "title": "Contact",
-    "kicker": "Get in touch",
-    "subtitle": "Open to backend, fullstack and DevOps roles, remote or on site.",
-    "directTitle": "Direct",
-    "emailLabel": "Email",
-    "githubLabel": "GitHub",
-    "linkedinLabel": "LinkedIn",
-    "locationLabel": "Location",
-    "locationValue": "Yaoundé, Cameroon",
-    "form": {
-      "title": "Send a message",
-      "note": "This form opens your own mail client with the message pre-filled. Nothing is sent to a third-party server.",
-      "name": "Your name",
-      "namePlaceholder": "Ada Lovelace",
-      "email": "Your email",
-      "emailPlaceholder": "you@example.com",
-      "message": "Message",
-      "messagePlaceholder": "What are you building?",
-      "required": "Required",
-      "submit": "Open in mail client",
-      "errorName": "Please enter your name.",
-      "errorEmail": "Please enter a valid email address.",
-      "errorMessage": "Please write a message.",
-      "opened": "Your mail client should now be open. If nothing happened, write directly to {email}."
-    }
+    "lede": "A pipeline to make reliable, a platform to build, production to monitor:"
   },
   "footer": {
-    "tagline": "Fullstack Java Developer & DevOps Engineer",
-    "rights": "© {year} Jordan Nandjo. All rights reserved.",
-    "builtWith": "Built with Next.js and Tailwind CSS.",
-    "backToTop": "Back to top"
+    "build": "build {sha}",
+    "served": "served by nginx · monitored by Prometheus",
+    "trackers": "no trackers"
+  },
+  "case": {
+    "all": "All case studies",
+    "results": "Results",
+    "metric": "Metric",
+    "before": "Before",
+    "after": "After",
+    "delta": "Change",
+    "sources": "Sources",
+    "stack": "Tools",
+    "link": "Live",
+    "next": "Next case"
+  },
+  "status": {
+    "title": "Status",
+    "aside": "mcjordan.cloud",
+    "now": "Now",
+    "up": "Operational",
+    "down": "Incident in progress",
+    "unknown": "Status unavailable",
+    "checks": "Probes",
+    "latency": "{ms} ms",
+    "deploy": "Last deploy",
+    "method": "Method",
+    "methodText": "Prometheus probes the site over HTTPS every 30 seconds with blackbox-exporter and keeps 30 days of history. Uptime is the share of successful probes over that period; p95 latency covers the last hour.",
+    "limit": "The probe runs on the same server as the site, so it cannot see a network outage of the VPS itself.",
+    "missing": "The status file is not available right now."
   },
   "notFound": {
-    "title": "Page not found",
-    "description": "This route drifted out of orbit. Nothing here.",
-    "cta": "Back home"
+    "title": "This page does not exist",
+    "description": "The link may be old or mistyped.",
+    "cta": "Back to home"
   }
 }

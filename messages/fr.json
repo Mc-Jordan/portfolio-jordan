@@ -1,209 +1,190 @@
 {
   "meta": {
-    "title": "Jordan Nandjo — Développeur Fullstack Java & Ingénieur DevOps",
-    "description": "Développeur fullstack Java et ingénieur DevOps basé à Yaoundé, Cameroun. Je construis des plateformes web en production avec Spring Boot, Angular et Next.js, et je les déploie avec Docker, Terraform et des pipelines CI/CD.",
-    "ogAlt": "Jordan Nandjo — Développeur Fullstack Java et Ingénieur DevOps"
+    "title": "Jordan Nandjo, DevOps & Platform Engineer",
+    "description": "Pipelines CI/CD, conteneurs, Kubernetes et observabilité. Études de cas chiffrées sur SARA (Afriland First Bank) et KANU, depuis Yaoundé.",
+    "statusTitle": "Statut de mcjordan.cloud",
+    "statusDescription": "Disponibilité, latence et dernier déploiement de ce site, relevés par Prometheus."
   },
   "nav": {
-    "about": "À propos",
-    "skills": "Compétences",
-    "projects": "Projets",
+    "skip": "Aller au contenu",
+    "sections": "Sections",
+    "cases": "Études de cas",
+    "site": "Ce site",
     "journey": "Parcours",
     "contact": "Contact",
-    "menu": "Ouvrir le menu",
-    "close": "Fermer le menu",
-    "skipToContent": "Aller au contenu principal"
+    "home": "Retour à l'accueil"
+  },
+  "header": {
+    "role": "DevOps & Platform Engineer",
+    "where": "Yaoundé · UTC+1",
+    "statusUp": "site opérationnel",
+    "statusDown": "incident en cours",
+    "statusUnknown": "statut indisponible"
   },
   "theme": {
-    "toggle": "Passer en mode {mode}",
-    "light": "clair",
-    "dark": "sombre"
+    "toDark": "Passer en mode sombre",
+    "toLight": "Passer en mode clair"
   },
-  "localeSwitcher": {
-    "label": "Changer de langue",
-    "en": "English",
-    "fr": "Français"
+  "locale": {
+    "label": "Langue",
+    "other": "EN",
+    "otherName": "Read in English"
   },
   "hero": {
-    "eyebrow": "Yaoundé, Cameroun — disponible en remote",
-    "role": "Développeur Fullstack Java & Ingénieur DevOps",
-    "tagline": "Je construis des plateformes web en production avec Java et Spring Boot, j'y pose une interface Angular ou Next.js, et je les mène jusqu'au déploiement.",
-    "ctaProjects": "Voir les projets",
-    "ctaContact": "Me contacter",
-    "scrollHint": "Faire défiler"
+    "title": "Ce qui se passe après le commit, c'est mon métier.",
+    "lede": "Le build, les scans, le déploiement, puis la supervision une fois en production.",
+    "now": "Aujourd'hui",
+    "nowValue": "Ingénieur infrastructure Linux chez KATALYS S.A.",
+    "before": "Avant",
+    "beforeValue": "DevOps sur SARA (Afriland First Bank), lead tech de KANU",
+    "cert": "Certification",
+    "certValue": "KCNA, CNCF · août 2026",
+    "based": "Basé à",
+    "basedValue": "Yaoundé, Cameroun · remote",
+    "ctaCases": "Lire les études de cas"
   },
-  "about": {
-    "title": "À propos",
-    "kicker": "Qui je suis",
-    "p1": "Je suis développeur fullstack, principalement sur Java et Spring Boot côté backend, Angular ou Next.js côté frontend. Au PKFokam Research Center, je construis et j'exploite KANU, une plateforme de recherche panafricaine dont j'ai proposé l'architecture : des microservices qui communiquent par événements Kafka plutôt que par appels directs.",
-    "p2": "Je m'intéresse à la partie qu'on saute souvent : ce qui se passe une fois que le code fonctionne. Conteneuriser l'application, câbler le pipeline, rendre le déploiement reproductible. C'est la moitié DevOps de mon travail, et c'est le rôle que je tiens sur SARA, la plateforme bancaire mobile d'Afriland First Bank.",
-    "p3": "J'écris des applications en couches — contrôleur, service, repository — avec mapping DTO et API documentées, parce que c'est ce qui permet à une base de code de survivre à sa deuxième année. Je suis basé à Yaoundé, au Cameroun, et je travaille à distance.",
-    "portraitAlt": "Jordan Nandjo, développeur fullstack Java et ingénieur DevOps"
+  "trace": {
+    "label": "Trace du dernier déploiement de ce site",
+    "title": "TRACE",
+    "subtitle": "dernier déploiement de ce site",
+    "commit": "commit {sha}",
+    "total": "{duration} au total",
+    "loading": "lecture de la trace…",
+    "missing": "trace indisponible",
+    "failed": "échec",
+    "note": "Chaque push sur ce site produit cette trace. La CI la relève et le site l'affiche telle quelle, échecs compris.",
+    "missingNote": "La trace est publiée par la CI après chaque déploiement. Elle n'est pas disponible pour l'instant.",
+    "run": "Voir l'exécution sur GitHub"
   },
-  "skills": {
-    "title": "Compétences",
-    "kicker": "Mes outils",
-    "subtitle": "La stack que j'utilise au quotidien, regroupée par couche.",
-    "groups": {
-      "backend": "Backend",
-      "frontend": "Frontend",
-      "devops": "DevOps & Cloud",
-      "data": "Bases de données"
-    }
+  "cases": {
+    "title": "Études de cas",
+    "aside": "problème, décision, résultat",
+    "problem": "Problème",
+    "decision": "Décision",
+    "dropped": "Écarté",
+    "chartTitle": "Durée du job security",
+    "chartLegend": "18 services Java · trait : du plus court au plus long, repère : médiane",
+    "seconds": "secondes",
+    "before": "avant",
+    "after": "après",
+    "metricSecurity": "durée médiane, security",
+    "metricDep": "durée médiane, dependency-scan",
+    "metricFail": "jobs security en échec",
+    "readSara": "Lire le dossier SARA",
+    "read": "Lire le dossier {name}"
   },
-  "projects": {
-    "title": "Projets",
-    "kicker": "Travaux sélectionnés",
-    "subtitle": "Du travail livré en production et des dépôts publics. Filtre par la partie de la stack qu'ils mobilisent.",
-    "filterLabel": "Filtrer les projets par catégorie",
-    "all": "Tous",
-    "categories": {
-      "fullstack": "Fullstack",
-      "backend": "Backend",
-      "frontend": "Frontend",
-      "devops": "DevOps"
-    },
-    "viewCode": "Voir le code",
-    "viewCodeFor": "Voir le code source de {project} sur GitHub",
-    "empty": "Aucun projet dans cette catégorie pour l'instant.",
-    "more": "Voir tous les dépôts sur GitHub",
-    "items": {
-      "kanu": {
-        "title": "KANU — Think Tank panafricain",
-        "description": "Plateforme reliant chercheurs et institutions africaines autour de la découverte, du débat, de la collaboration et du savoir ouvert. J'en ai proposé l'architecture — des microservices communiquant par événements Kafka — et j'assure le développement Java comme le DevOps."
-      },
-      "sara": {
-        "title": "SARA by Afriland First Bank",
-        "description": "Plateforme bancaire mobile d'Afriland First Bank Cameroun, publiée sur l'App Store et le Play Store. J'y interviens comme ingénieur DevOps : pipelines GitLab CI, Docker, messagerie RocketMQ, dépôt d'artefacts Nexus et contrôles qualité SonarQube."
-      },
-      "portail-stages": {
-        "title": "Portail des stages",
-        "description": "Plateforme full-stack de gestion des stages universitaires : offres, candidatures étudiantes et suivi. Backend REST Spring Boot et interface Next.js 14."
-      },
-      "mediclinic": {
-        "title": "MediClinic",
-        "description": "Plateforme de gestion de clinique. Backend REST Spring Boot associé à une application monopage Angular 17."
-      },
-      "gestion-notes-etudiants": {
-        "title": "Gestion des notes",
-        "description": "Plateforme de saisie et de publication des résultats étudiants, bâtie sur Spring Boot avec une interface Angular 17."
-      },
-      "portail-inscription": {
-        "title": "Portail d'inscription",
-        "description": "Portail d'admission et d'inscription étudiante. Backend Spring Boot, interface Angular 17, stockage PostgreSQL."
-      },
-      "forum-de-discussion": {
-        "title": "Forum de discussion",
-        "description": "Backend de forum construit autour de Spring Security : authentification JWT, gestion du rafraîchissement et validation de compte par email."
-      },
-      "kfokam48-users": {
-        "title": "API de gestion des utilisateurs",
-        "description": "API REST de gestion des utilisateurs avec authentification JWT. Spring Boot 3.3, Spring Security, PostgreSQL, Docker."
-      },
-      "kfokam48-inventaire": {
-        "title": "API d'inventaire",
-        "description": "API REST de gestion d'inventaire produits avec alerte de stock bas. Spring Boot 3.3, Java 21, PostgreSQL."
-      },
-      "kfokam48-blog": {
-        "title": "API de blog",
-        "description": "API REST gérant les articles de blog et leurs commentaires. Spring Boot 3.3, Java 21, PostgreSQL, Docker."
-      },
-      "kfokam48-conversion": {
-        "title": "API de conversion de devises",
-        "description": "API REST sans état convertissant les devises via un service de taux de change externe. Aucune base de données."
-      },
-      "azure-devops-bootcamp": {
-        "title": "Azure DevOps & Terraform",
-        "description": "Fork d'un bootcamp Azure DevOps. Infrastructure as code avec Terraform et exercices de pipelines."
-      }
-    },
-    "productionBadge": "En production",
-    "viewSite": "Voir le site",
-    "viewSiteFor": "Ouvrir {project} dans un nouvel onglet"
+  "site": {
+    "title": "Ce site est en production",
+    "aside": "fiche technique",
+    "source": "Source",
+    "sourceValue": "GitHub, dépôt public, déployé à chaque push sur main",
+    "ci": "Intégration",
+    "ciValue": "GitHub Actions : lint, types, build, Lighthouse, Trivy, gitleaks",
+    "registry": "Registre",
+    "registryValue": "GHCR, image signée avec cosign",
+    "host": "Hôte",
+    "hostValue": "VPS Ubuntu 24.04, Docker Compose, retour arrière si la sonde échoue",
+    "edge": "Entrée",
+    "edgeValue": "nginx, TLS Let's Encrypt, HSTS",
+    "observability": "Observabilité",
+    "observabilityValue": "Prometheus, Grafana, sondes blackbox, alertes par e-mail",
+    "trackers": "Traqueurs",
+    "trackersValue": "Aucun. Pas de cookie, pas de script tiers.",
+    "code": "Code",
+    "codeValue": "Public sur GitHub"
+  },
+  "live": {
+    "title": "relevé en direct",
+    "uptime": "Disponibilité, 30 jours",
+    "p95": "Latence p95",
+    "lastDeploy": "Dernier déploiement",
+    "pending": "…",
+    "na": "n/d",
+    "full": "Voir le statut complet",
+    "updated": "mis à jour {ago}"
   },
   "journey": {
     "title": "Parcours",
-    "kicker": "Mon historique",
-    "subtitle": "Postes et formations, du plus récent au plus ancien.",
-    "groups": {
-      "work": "Expérience",
-      "education": "Formation"
-    },
-    "items": {
-      "pkfokam-research": {
-        "title": "Développeur Java & Ingénieur DevOps",
-        "org": "PKFokam Research Center · Temps plein",
-        "period": "août 2025 — aujourd'hui · Yaoundé",
-        "description": "Développement Java et DevOps sur KANU, une plateforme de recherche panafricaine. J'en ai proposé l'architecture — des microservices communiquant par événements Kafka plutôt que par appels directs — et je construis et exploite les services. J'interviens aussi comme ingénieur DevOps sur SARA, la plateforme bancaire mobile d'Afriland First Bank, où je gère les pipelines GitLab CI, Docker, RocketMQ, Nexus et SonarQube, en parallèle d'autres projets du centre de recherche."
+    "aside": "2020 → aujourd'hui",
+    "timeline": "Chronologie",
+    "work": "Expérience",
+    "school": "Formation",
+    "since": "depuis {date}",
+    "certs": "Certifications",
+    "next": "prochaine : CKA",
+    "entries": {
+      "katalys": {
+        "org": "KATALYS S.A.",
+        "role": "ingénieur infrastructure Linux"
       },
-      "chillo-tech": {
-        "title": "Développeur Fullstack & DevOps",
-        "org": "Chillo Tech · Stage",
-        "period": "avr. 2025 — oct. 2025 · Yaoundé, à distance",
-        "description": "Je suis intervenu sur l'ensemble du cycle de vie des applications, de la conception à la mise en production : développement front-end et back-end, mise en place de pipelines CI/CD, optimisation et supervision des environnements de déploiement. J'ai aussi assumé le rôle d'encadrant technique auprès d'un autre stagiaire — relecture de code, suivi des progrès, et transmission des bonnes pratiques de développement et de méthodologie agile."
+      "pkfokamRc": {
+        "org": "PKFokam Research Center",
+        "role": "développeur Java et ingénieur DevOps"
       },
-      "crm-ltn": {
-        "title": "Spécialiste en informatique",
-        "org": "CRM LTN · Temps plein",
-        "period": "oct. 2023 — juil. 2024 · Nkongsamba, sur site",
-        "description": "Administration réseau et sécurité réseau."
+      "chillo": {
+        "org": "Chillo Tech",
+        "role": "stage fullstack et DevOps"
       },
-      "pkfokam": {
-        "title": "Ingénierie des codages informatiques",
-        "org": "PKFokam Institute of Excellence",
-        "period": "août 2024 — août 2026",
-        "description": "Formation en génie logiciel couvrant JavaScript, React et le développement web moderne."
+      "crmLtn": {
+        "org": "CRM LTN",
+        "role": "spécialiste en informatique"
       },
-      "iut-fv": {
-        "title": "Bachelor of Technology — Génie informatique",
+      "pkfokamInstitute": {
+        "org": "PKFokam Institute",
+        "role": "ingénierie des codages informatiques"
+      },
+      "iut": {
         "org": "IUT-FV Bandjoun",
-        "period": "sept. 2022 — juil. 2023",
-        "description": "Java, fondamentaux du web et génie logiciel."
+        "role": "BTech génie informatique"
       },
       "esset": {
-        "title": "BTS — Gestion des systèmes d'information",
         "org": "ESSET Nkongsamba",
-        "period": "oct. 2020 — juil. 2022",
-        "description": "Bases de données et administration de bases de données."
+        "role": "BTS gestion des systèmes d'information"
       }
+    },
+    "certNames": {
+      "kcna": "Kubernetes and Cloud Native Associate",
+      "lfs250": "Kubernetes and Cloud Native Essentials"
     }
   },
   "contact": {
-    "title": "Contact",
-    "kicker": "Me joindre",
-    "subtitle": "Ouvert aux postes backend, fullstack et DevOps, en remote comme sur site.",
-    "directTitle": "Direct",
-    "emailLabel": "Email",
-    "githubLabel": "GitHub",
-    "linkedinLabel": "LinkedIn",
-    "locationLabel": "Localisation",
-    "locationValue": "Yaoundé, Cameroun",
-    "form": {
-      "title": "Envoyer un message",
-      "note": "Ce formulaire ouvre ton propre client mail avec le message pré-rempli. Rien n'est envoyé à un serveur tiers.",
-      "name": "Ton nom",
-      "namePlaceholder": "Ada Lovelace",
-      "email": "Ton email",
-      "emailPlaceholder": "toi@exemple.com",
-      "message": "Message",
-      "messagePlaceholder": "Sur quoi travailles-tu ?",
-      "required": "Obligatoire",
-      "submit": "Ouvrir dans le client mail",
-      "errorName": "Merci d'indiquer ton nom.",
-      "errorEmail": "Merci d'indiquer une adresse email valide.",
-      "errorMessage": "Merci d'écrire un message.",
-      "opened": "Ton client mail devrait être ouvert. S'il ne s'est rien passé, écris directement à {email}."
-    }
+    "lede": "Un pipeline à fiabiliser, une plateforme à monter, une prod à superviser :"
   },
   "footer": {
-    "tagline": "Développeur Fullstack Java & Ingénieur DevOps",
-    "rights": "© {year} Jordan Nandjo. Tous droits réservés.",
-    "builtWith": "Construit avec Next.js et Tailwind CSS.",
-    "backToTop": "Retour en haut"
+    "build": "build {sha}",
+    "served": "servi par nginx · supervisé par Prometheus",
+    "trackers": "aucun traqueur"
+  },
+  "case": {
+    "all": "Toutes les études de cas",
+    "results": "Résultats",
+    "metric": "Indicateur",
+    "before": "Avant",
+    "after": "Après",
+    "delta": "Écart",
+    "sources": "Sources",
+    "stack": "Outils",
+    "link": "En ligne",
+    "next": "Étude suivante"
+  },
+  "status": {
+    "title": "Statut",
+    "aside": "mcjordan.cloud",
+    "now": "Maintenant",
+    "up": "Opérationnel",
+    "down": "Incident en cours",
+    "unknown": "Statut indisponible",
+    "checks": "Sondes",
+    "latency": "{ms} ms",
+    "deploy": "Dernier déploiement",
+    "method": "Méthode",
+    "methodText": "Prometheus interroge le site toutes les 30 secondes avec blackbox-exporter, en HTTPS, et garde 30 jours d'historique. La disponibilité est la part des sondes réussies sur cette période ; la latence p95 est calculée sur la dernière heure.",
+    "limit": "La sonde tourne sur le même serveur que le site : elle ne voit pas une coupure réseau du VPS lui-même.",
+    "missing": "Le fichier de statut n'est pas disponible pour l'instant."
   },
   "notFound": {
-    "title": "Page introuvable",
-    "description": "Cette route est sortie de son orbite. Il n'y a rien ici.",
+    "title": "Cette page n'existe pas",
+    "description": "Le lien est peut-être ancien, ou mal recopié.",
     "cta": "Retour à l'accueil"
   }
 }

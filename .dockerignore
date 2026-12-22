@@ -1,0 +1,14 @@
+.git
+.github
+.next
+out
+node_modules
+public/live
+.screenshots
+*.png
+!public/**/*.png
+*.tsbuildinfo
+.env*
+CLAUDE.md
+AGENTS.md
+deploy/vps

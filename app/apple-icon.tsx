@@ -2,8 +2,8 @@ import { ImageResponse } from "next/og";
 
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
+export const dynamic = "force-static";
 
-/** iOS home-screen icon. No rounded corners: iOS applies its own mask. */
 export default function AppleIcon() {
   return new ImageResponse(
     (
@@ -14,17 +14,17 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#09090B",
-          backgroundImage:
-            "radial-gradient(180px 140px at 30% 0%, rgba(124,92,255,0.55), transparent 70%)",
-          color: "#FFFFFF",
+          position: "relative",
+          background: "#111213",
+          color: "#EDEDE9",
           fontSize: 84,
           fontWeight: 700,
-          letterSpacing: -4,
+          letterSpacing: -3,
           fontFamily: "sans-serif",
         }}
       >
         JN
+        <div style={{ position: "absolute", left: 30, right: 30, bottom: 30, height: 10, background: "#F04E12" }} />
       </div>
     ),
     size,
