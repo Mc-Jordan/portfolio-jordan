@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Archivo, IBM_Plex_Mono } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
@@ -7,7 +7,9 @@ import { routing, type Locale } from "@/i18n/routing";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { siteUrl, social } from "@/content/site";
+import { siteUrl, siteVerification } from "@/content/site";
+import { JsonLd } from "@/components/json-ld";
+import { siteGraph, siteName } from "@/lib/seo";
 import "../globals.css";
 
 // Variable on weight and width: titles use font-stretch, body text does not.
@@ -35,6 +37,12 @@ export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
+export const viewport: Viewport = {
+  themeColor: "#EDEDE9",
+  colorScheme: "light dark",
+};
+
+/** Site-wide defaults. Each page sets its own title, description, canonical and Open Graph. */
 export async function generateMetadata({
   params,
 }: {
@@ -42,27 +50,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
+  const verification = {
+    ...(siteVerification.google ? { google: siteVerification.google } : {}),
+    ...(siteVerification.bing ? { other: { "msvalidate.01": siteVerification.bing } } : {}),
+  };
 
   return {
     metadataBase: new URL(siteUrl),
     title: t("title"),
     description: t("description"),
-    applicationName: "Jordan Nandjo",
-    authors: [{ name: "Jordan Nandjo", url: social.github }],
-    alternates: {
-      canonical: `/${locale}/`,
-      languages: { en: "/en/", fr: "/fr/", "x-default": "/en/" },
-    },
-    openGraph: {
-      type: "website",
-      url: `${siteUrl}/${locale}/`,
-      siteName: "Jordan Nandjo",
-      title: t("title"),
-      description: t("description"),
-      locale: locale === "fr" ? "fr_FR" : "en_US",
-    },
-    twitter: { card: "summary_large_image", title: t("title"), description: t("description") },
-    robots: { index: true, follow: true },
+    applicationName: siteName,
+    authors: [{ name: "Jordan Nandjo", url: `${siteUrl}/${locale}/` }],
+    creator: "Jordan Nandjo",
+    robots: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+    formatDetection: { telephone: false, address: false, email: false },
+    ...(Object.keys(verification).length ? { verification } : {}),
   };
 }
 
@@ -81,17 +83,7 @@ export default async function LocaleLayout({
   const messages = await getMessages({ locale });
   const clientMessages = Object.fromEntries(clientNamespaces.map((ns) => [ns, messages[ns]]));
 
-  const personJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: "Jordan Nandjo",
-    url: `${siteUrl}/${locale}/`,
-    jobTitle: "DevOps & Platform Engineer",
-    email: `mailto:${social.email}`,
-    address: { "@type": "PostalAddress", addressLocality: "Yaoundé", addressCountry: "CM" },
-    knowsAbout: ["CI/CD", "GitLab CI", "Docker", "Kubernetes", "Prometheus", "Grafana", "Linux", "Java", "Spring Boot"],
-    sameAs: [social.github, social.linkedin],
-  };
+  const meta = await getTranslations({ locale, namespace: "meta" });
 
   return (
     <html lang={locale} suppressHydrationWarning className={`${archivo.variable} ${plexMono.variable}`}>
@@ -109,11 +101,7 @@ export default async function LocaleLayout({
             <SiteFooter locale={locale} />
           </NextIntlClientProvider>
         </ThemeProvider>
-        <script
-          type="application/ld+json"
-          // Static, author-controlled JSON.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
+        <JsonLd data={siteGraph(locale as Locale, meta("description"))} />
       </body>
     </html>
   );

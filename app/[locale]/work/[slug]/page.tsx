@@ -7,6 +7,8 @@ import { cases, getCase, saraSecurity } from "@/content/cases";
 import { caseName } from "@/components/case-row";
 import { RangeChart } from "@/components/range-chart";
 import { Row } from "@/components/section-head";
+import { JsonLd } from "@/components/json-ld";
+import { caseStudyLd, pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -21,14 +23,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const study = getCase(slug);
   if (!study) return {};
   const copy = study.copy[locale as Locale];
-  return {
-    title: `${copy.title} · Jordan Nandjo`,
+  return pageMetadata({
+    locale: locale as Locale,
+    path: `/work/${slug}/`,
+    // The project name first: it is what people search for.
+    title: `${caseName(study, locale as Locale)} · ${copy.title}`,
     description: copy.summary,
-    alternates: {
-      canonical: `/${locale}/work/${slug}/`,
-      languages: { en: `/en/work/${slug}/`, fr: `/fr/work/${slug}/` },
-    },
-  };
+    type: "article",
+  });
 }
 
 export default async function CasePage({ params }: Params) {
@@ -46,6 +48,16 @@ export default async function CasePage({ params }: Params) {
 
   return (
     <article className="container-page pb-28">
+      <JsonLd
+        data={caseStudyLd({
+          locale,
+          slug: study.id,
+          name: caseName(study, locale),
+          headline: copy.title,
+          description: copy.summary,
+          homeLabel: "Jordan Nandjo",
+        })}
+      />
       <div className="border-b border-ink py-4 font-mono text-[13px]">
         <Link href="/#cases" className="link text-ink-2">
           ← {t("all")}

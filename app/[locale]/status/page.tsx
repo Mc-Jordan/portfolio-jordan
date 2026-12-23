@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@/i18n/routing";
+import { pageMetadata } from "@/lib/seo";
 import { SectionHead, Row } from "@/components/section-head";
 import { DeployTrace } from "@/components/deploy-trace";
 import { StatusBoard } from "@/components/status-board";
@@ -8,11 +9,16 @@ import { StatusBoard } from "@/components/status-board";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
-  return {
+  // Figures load in the browser and change every minute: nothing for a
+  // search engine to index. Links from it are still followed.
+  return pageMetadata({
+    locale: locale as Locale,
+    path: "/status/",
     title: t("statusTitle"),
     description: t("statusDescription"),
-    alternates: { canonical: `/${locale}/status/`, languages: { en: "/en/status/", fr: "/fr/status/" } },
-  };
+    noindex: true,
+    image: `/${locale}/opengraph-image`,
+  });
 }
 
 export default async function StatusPage({ params }: { params: Promise<{ locale: string }> }) {

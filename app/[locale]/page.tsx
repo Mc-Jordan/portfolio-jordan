@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
@@ -9,6 +10,20 @@ import { RangeChart } from "@/components/range-chart";
 import { Timeline } from "@/components/timeline";
 import { CaseRow } from "@/components/case-row";
 import { Row, SectionHead } from "@/components/section-head";
+import { JsonLd } from "@/components/json-ld";
+import { pageMetadata, profilePageLd } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return pageMetadata({
+    locale: locale as Locale,
+    path: "/",
+    title: t("title"),
+    description: t("description"),
+    type: "profile",
+  });
+}
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: raw } = await params;
@@ -23,6 +38,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
     getTranslations({ locale, namespace: "contact" }),
   ]);
   const nav = await getTranslations({ locale, namespace: "nav" });
+  const meta = await getTranslations({ locale, namespace: "meta" });
 
   const [sara, ...others] = cases;
   const saraCopy = sara.copy[locale];
@@ -49,6 +65,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   return (
     <div className="container-page">
+      <JsonLd data={profilePageLd(locale, meta("title"), meta("description"))} />
       {/* Hero */}
       <section className="flex flex-col gap-14 pb-14 pt-16 md:pt-24">
         <div className="flex flex-col gap-7">

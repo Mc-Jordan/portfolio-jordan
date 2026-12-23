@@ -25,6 +25,15 @@ export const social = {
  * minute from Prometheus. Absent in local development unless you drop sample
  * files in `public/live/` (git-ignored).
  */
+/**
+ * Search engine ownership tokens, printed as <meta> tags. They are public by
+ * design. Empty: no tag (the domain can also be verified by a DNS record).
+ */
+export const siteVerification = {
+  google: "",
+  bing: "",
+};
+
 export const liveEndpoints = {
   trace: "/live/trace.json",
   status: "/live/status.json",
@@ -55,6 +64,23 @@ export const timeline: TimelineEntry[] = [
 export const timelineWindow = { from: "2020-09", to: "2027-01" } as const;
 
 export const certifications = [
-  { id: "kcna", name: "KCNA", issuer: "CNCF", date: "2026-08" },
-  { id: "lfs250", name: "LFS250", issuer: "Linux Foundation", date: "2026-07" },
+  {
+    id: "kcna",
+    name: "KCNA",
+    issuer: "CNCF",
+    date: "2026-08",
+    // For structured data only.
+    fullName: "KCNA: Kubernetes and Cloud Native Associate",
+    issuerName: "Cloud Native Computing Foundation",
+    category: "certification",
+  },
+  {
+    id: "lfs250",
+    name: "LFS250",
+    issuer: "Linux Foundation",
+    date: "2026-07",
+    fullName: "LFS250: Kubernetes and Cloud Native Essentials",
+    issuerName: "The Linux Foundation",
+    category: "course",
+  },
 ] as const;
