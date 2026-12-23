@@ -139,6 +139,19 @@ jobs:
           echo "mcjordan.cloud does not serve build $short" >&2
           exit 1
 
+      # Tell Bing and the other IndexNow engines the pages changed. The key is
+      # public by design: it is also served at /<key>.txt to prove ownership.
+      - name: indexnow
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: c94151fccf81fdc28fa13970e1132c56 # gitleaks:allow (public, see comment above)
+        run: |
+          urls=$(curl -fsS https://mcjordan.cloud/sitemap.xml | grep -o '<loc>[^<]*' | sed 's/<loc>//' | jq -R . | jq -sc .)
+          jq -n --arg key "$INDEXNOW_KEY" --argjson urls "$urls" \
+            '{host: "mcjordan.cloud", key: $key, keyLocation: ("https://mcjordan.cloud/" + $key + ".txt"), urlList: $urls}' \
+            | curl -sS -X POST -H "Content-Type: application/json; charset=utf-8" --data-binary @- \
+                -o /dev/null -w "indexnow: HTTP %{http_code}\n" https://api.indexnow.org/indexnow
+
   # Publishes this run's timings, failures included, for the site's trace.
   trace:
     if: always() && github.event_name == 'push'
